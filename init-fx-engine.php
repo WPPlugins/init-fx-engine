@@ -3,7 +3,7 @@
  * Plugin Name: Init FX Engine
  * Description: Add interactive visual effects like fireworks, emoji rain, and snowfall — triggered by comments, keywords, or holidays. Make your WordPress site come alive!
  * Plugin URI: https://inithtml.com/plugin/init-fx-engine/
- * Version: 1.1
+ * Version: 1.2
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-fx-engine
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 // === DEFINE CONSTANTS ===
 
-define( 'INIT_PLUGIN_SUITE_FX_ENGINE_VERSION',        '1.1' );
+define( 'INIT_PLUGIN_SUITE_FX_ENGINE_VERSION',        '1.2' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_SLUG',           'init-fx-engine' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_OPTION',         'init_plugin_suite_fx_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_URL',            plugin_dir_url( __FILE__ ) );
@@ -82,11 +82,12 @@ function init_plugin_suite_fx_engine_enqueue_scripts() {
 }
 
 /**
- * PRELOADER
- * - Render container qua wp_body_open (không chèn <script> trực tiếp)
- * - Config JS bằng wp_add_inline_script gắn vào handle preloader
+ * PRELOADER - Anti-flash solution (FIXED VERSION)
+ * - Che content ngay từ đầu bằng CSS critical
+ * - Preloader show immediately, content hidden cho đến khi ready
+ * - Fixed z-index và visibility issues
  */
-add_action('wp_body_open', function () {
+add_action('wp_head', function () {
     $preloader = get_option('init_plugin_suite_fx_engine_preloader', [
         'enabled' => false,
         'style'   => 'dot',
@@ -97,41 +98,203 @@ add_action('wp_body_open', function () {
         return;
     }
 
-    $style = esc_attr($preloader['style']);
-    $bg    = esc_attr($preloader['bg']);
+    $bg = esc_attr($preloader['bg']);
     $bgCSS = strpos($bg, ',') !== false ? "linear-gradient(to right, {$bg})" : $bg;
+    
+    // Critical CSS để che content ngay lập tức - FIXED VERSION
+    ?>
+    <style id="init-fx-critical-preloader">
+        html.init-fx-preloading {
+            overflow: hidden !important;
+        }
+        html.init-fx-preloading body {
+            overflow: hidden !important;
+        }
+        
+        html.init-fx-preloading body {
+            overflow: hidden !important;
+            visibility: hidden !important;
+            transition: visibility 0.3s ease !important;
+        }
+        
+        html:not(.init-fx-preloading) body {
+            visibility: visible !important;
+        }
+        
+        html.init-fx-preloading #init-fx-preloader {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        #init-fx-preloader {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: <?php echo esc_attr($bgCSS); ?> !important;
+            z-index: 999999999 !important; /* Fixed z-index */
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            visibility: hidden;
+            opacity: 1;
+            transition: opacity 0.8s cubic-bezier(0.4, 0.0, 0.2, 1), visibility 0s linear 0.8s !important;
+        }
+        
+        @keyframes preloaderFadeOut {
+            0% { 
+                opacity: 1;
+                visibility: visible;
+            }
+            95% {
+                opacity: 0.05;
+                visibility: visible;
+            }
+            100% { 
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        #init-fx-preloader.fx-animate-out {
+            animation: preloaderFadeOut 1.2s cubic-bezier(0.4, 0.0, 0.2, 1) forwards !important;
+        }
 
-    echo '<div
-        id="init-fx-preloader"
-        data-style="' . esc_attr($style) . '"
-        style="position:fixed;inset:0;background:' . esc_attr($bgCSS) . ';z-index:999999;display:flex;align-items:center;justify-content:center;"
-    ></div>';
-}, 5);
+        #init-fx-preloader {
+            z-index: 999999999 !important;
+        }
 
+        html.init-fx-preloading #wpadminbar {
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        
+        @keyframes preloaderFadeOut {
+            0% { 
+                opacity: 1;
+                visibility: visible;
+                transform: scale(1);
+            }
+            70% {
+                opacity: 0.3;
+                visibility: visible;
+                transform: scale(1.02);
+            }
+            100% { 
+                opacity: 0;
+                visibility: hidden;
+                transform: scale(1);
+            }
+        }
+        
+        #init-fx-preloader.fx-animate-out {
+            animation: preloaderFadeOut 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+        }
+
+        #init-fx-preloader * {
+            z-index: inherit !important;
+        }
+
+        html.init-fx-preloading #wpadminbar {
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+    </style>
+    
+    <script>
+        (function() {
+            document.documentElement.classList.add('init-fx-preloading');
+            
+            window.INIT_FX = window.INIT_FX || {};
+            window.INIT_FX.preloader = <?php echo wp_json_encode($preloader); ?>;
+            
+            function createPreloaderImmediately() {
+                var container = document.body || document.documentElement;
+                
+                var existing = document.getElementById('init-fx-preloader');
+                if (!existing && container) {
+                    var preloader = document.createElement('div');
+                    preloader.id = 'init-fx-preloader';
+                    preloader.setAttribute('data-style', '<?php echo esc_js($preloader['style']); ?>');
+                    
+                    preloader.style.cssText = `
+                        position: fixed !important;
+                        top: 0 !important;
+                        left: 0 !important;
+                        width: 100vw !important;
+                        height: 100vh !important;
+                        background: <?php echo esc_js($bgCSS); ?> !important;
+                        z-index: 999999999 !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                    `;
+                    
+                    container.appendChild(preloader);
+                    return true;
+                }
+                return false;
+            }
+            
+            if (!createPreloaderImmediately()) {
+                var retryCount = 0;
+                var retryInterval = setInterval(function() {
+                    if (createPreloaderImmediately() || retryCount++ > 20) {
+                        clearInterval(retryInterval);
+                    }
+                }, 10);
+            }
+        })();
+    </script>
+    <?php
+}, 0); // Priority 0 để chạy đầu tiên
+
+// Enqueue JS để xử lý preloader animation
 add_action('wp_enqueue_scripts', function () {
     $preloader = get_option('init_plugin_suite_fx_engine_preloader', [
-        'enabled' => false,
-        'style'   => 'dot',
-        'bg'      => ''
+        'enabled' => false
     ]);
 
-    if (!empty($preloader['enabled'])) {
-        wp_enqueue_script(
-            'init-plugin-suite-fx-preloader',
-            INIT_PLUGIN_SUITE_FX_ENGINE_ASSETS_URL . 'js/fx-preloader.js',
-            [],
-            INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
-            false
-        );
-
-        // Truyền config đúng chuẩn enqueue
-        wp_add_inline_script(
-            'init-plugin-suite-fx-preloader',
-            'window.INIT_FX = window.INIT_FX || {}; window.INIT_FX.preloader = ' . wp_json_encode($preloader) . ';',
-            'before'
-        );
+    if (empty($preloader['enabled'])) {
+        return;
     }
+
+    wp_enqueue_script(
+        'init-plugin-suite-fx-preloader',
+        INIT_PLUGIN_SUITE_FX_ENGINE_ASSETS_URL . 'js/fx-preloader.js',
+        [],
+        INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
+        false // Load sớm ở header
+    );
 });
+
+// Fallback nếu JS fail - auto remove preloader sau 3.5s
+add_action('wp_footer', function () {
+    $preloader = get_option('init_plugin_suite_fx_engine_preloader', [
+        'enabled' => false
+    ]);
+
+    if (empty($preloader['enabled'])) {
+        return;
+    }
+    
+    ?>
+    <script>
+        setTimeout(function() {
+            document.documentElement.classList.remove('init-fx-preloading');
+            var preloader = document.getElementById('init-fx-preloader');
+            var criticalCSS = document.getElementById('init-fx-critical-preloader');
+            
+            if (preloader) preloader.remove();
+            if (criticalCSS) criticalCSS.remove();
+        }, 3500);
+    </script>
+    <?php
+}, 999);
 
 /**
  * SNOWFALL
