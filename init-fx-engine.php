@@ -3,7 +3,7 @@
  * Plugin Name: Init FX Engine
  * Description: Add interactive visual effects like fireworks, emoji rain, and snowfall — triggered by comments, keywords, or holidays. Make your WordPress site come alive!
  * Plugin URI: https://inithtml.com/plugin/init-fx-engine/
- * Version: 1.2
+ * Version: 1.3
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-fx-engine
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 // === DEFINE CONSTANTS ===
 
-define( 'INIT_PLUGIN_SUITE_FX_ENGINE_VERSION',        '1.2' );
+define( 'INIT_PLUGIN_SUITE_FX_ENGINE_VERSION',        '1.3' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_SLUG',           'init-fx-engine' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_OPTION',         'init_plugin_suite_fx_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_FX_ENGINE_URL',            plugin_dir_url( __FILE__ ) );
@@ -51,6 +51,22 @@ function init_plugin_suite_fx_engine_enqueue_scripts() {
         [],
         INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
         true
+    );
+
+    $inlinefmt = get_option('init_plugin_suite_fx_engine_inlinefmt', [
+        'enabled' => true,
+    ]);
+
+    $i18n = [
+        'tap_to_reveal' => __('Tap to reveal', 'init-fx-engine'),
+    ];
+
+    wp_add_inline_script(
+        'init-plugin-suite-fx-engine',
+        'window.INIT_FX = window.INIT_FX || {};
+         window.INIT_FX.inlinefmt = ' . wp_json_encode($inlinefmt) . ';
+         window.INIT_FX.i18n = ' . wp_json_encode($i18n) . ';',
+        'before'
     );
 
     $raw_keywords = get_option('init_plugin_suite_fx_engine_keywords', []);
@@ -89,9 +105,10 @@ function init_plugin_suite_fx_engine_enqueue_scripts() {
  */
 add_action('wp_head', function () {
     $preloader = get_option('init_plugin_suite_fx_engine_preloader', [
-        'enabled' => false,
-        'style'   => 'dot',
-        'bg'      => '#ffffff'
+        'enabled'      => false,
+        'style'        => 'dot',
+        'bg'           => '#ffffff',
+        'session_once' => false
     ]);
 
     if (empty($preloader['enabled'])) {
@@ -256,7 +273,10 @@ add_action('wp_head', function () {
 // Enqueue JS để xử lý preloader animation
 add_action('wp_enqueue_scripts', function () {
     $preloader = get_option('init_plugin_suite_fx_engine_preloader', [
-        'enabled' => false
+        'enabled'      => false,
+        'style'        => 'dot',
+        'bg'           => '#ffffff',
+        'session_once' => false, // thêm default luôn
     ]);
 
     if (empty($preloader['enabled'])) {
@@ -269,6 +289,14 @@ add_action('wp_enqueue_scripts', function () {
         [],
         INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
         false // Load sớm ở header
+    );
+
+    // Truyền settings xuống JS
+    wp_add_inline_script(
+        'init-plugin-suite-fx-preloader',
+        'window.INIT_FX = window.INIT_FX || {};
+         window.INIT_FX.preloader = ' . wp_json_encode($preloader) . ';',
+        'before'
     );
 });
 
