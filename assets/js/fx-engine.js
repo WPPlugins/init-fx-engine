@@ -1,1 +1,739 @@
-var INIT_FX_EFFECTS=window.INIT_FX_EFFECTS=window.INIT_FX_EFFECTS||{};(function(n,l){"use strict";var j=1e3;function d(e,r){var t=INIT_FX_EFFECTS[e];typeof t=="function"?t(r):n.console&&n.console.warn("[Init FX Engine] Unknown effect:",e)}n.runEffect=d,n.FXEngine=n.FXEngine||{},n.FXEngine.trigger=d,n.FXEngine.register=function(e,r){e&&typeof r=="function"&&(INIT_FX_EFFECTS[e]=r)},n.FXEngine.effects=function(){return Object.keys(INIT_FX_EFFECTS)};function P(){return typeof n.confetti=="function"}function o(e){return P()?(e.zIndex===void 0&&(e.zIndex=j),n.confetti(e)):null}function p(e){for(var r=1;r<arguments.length;r++){var t=arguments[r];for(var a in t)Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a])}return e}function v(e,r){return Math.random()*(r-e)+e}var b=n.__initFxShapeCache=n.__initFxShapeCache||new Map;function k(e,r){var t="t|"+e+"|"+r,a=b.get(t);return a||(a=n.confetti.shapeFromText({text:e,scalar:r}),b.set(t,a)),a}function D(e,r,t){var a=b.get("p|"+e);return a||(a=n.confetti.shapeFromPath(t?{path:r,matrix:t}:{path:r}),b.set("p|"+e,a)),a}function E(e,r,t){var a=Date.now()+e,i=0;(function c(){i++%r===0&&t(a-Date.now()),Date.now()<a&&n.requestAnimationFrame(c)})()}function O(){var e=5e3,r=Date.now()+e,t={startVelocity:30,spread:360,ticks:60},a=n.setInterval(function(){var i=r-Date.now();if(i<=0){n.clearInterval(a);return}var c=50*(i/e);o(p({},t,{particleCount:c,origin:{x:v(.1,.3),y:Math.random()-.2}})),o(p({},t,{particleCount:c,origin:{x:v(.7,.9),y:Math.random()-.2}}))},250)}function B(){var e={spread:360,ticks:50,gravity:0,decay:.94,startVelocity:30,colors:["#FFE400","#FFBD00","#E89400","#FFCA6C","#FDFFB8"]};function r(){o(p({},e,{particleCount:40,scalar:1.2,shapes:["star"]})),o(p({},e,{particleCount:10,scalar:.75,shapes:["circle"]}))}n.setTimeout(r,0),n.setTimeout(r,100),n.setTimeout(r,200)}function w(e){var r=2,t=k(typeof e=="string"&&e?e:"😂",r),a={spread:360,ticks:60,gravity:0,decay:.96,startVelocity:20,shapes:[t],scalar:r};function i(){o(p({},a,{particleCount:30})),o(p({},a,{particleCount:5,flat:!0})),o(p({},a,{particleCount:15,scalar:r/2,shapes:["circle"]}))}n.setTimeout(i,0),n.setTimeout(i,100),n.setTimeout(i,200)}function K(){var e=["#bb0000","#ffffff"];E(5e3,1,function(){o({particleCount:2,angle:60,spread:55,origin:{x:0},colors:e}),o({particleCount:2,angle:120,spread:55,origin:{x:1},colors:e})})}function G(){E(5e3,1,function(){o({particleCount:7,angle:60,spread:55,origin:{x:0}}),o({particleCount:7,angle:120,spread:55,origin:{x:1}})})}function z(){var e=D("heart","M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z",[.03333333333333333,0,0,.03333333333333333,-5.566666666666666,-5.533333333333333]);E(4e3,1,function(){o({scalar:2,spread:180,particleCount:3,origin:{y:-.1},startVelocity:-35,shapes:[e],colors:["#f93963","#a10864","#ee0b93"]})})}function U(){o({particleCount:120,spread:90,startVelocity:40,gravity:.7,scalar:1.2,origin:{y:.6}})}function q(){var e=2.6,r=["🎃","👻","🦇"].map(function(a){return k(a,e)}),t=["#ff7518","#8e3fd6","#ffb347","#39ff14","#2b1b3f"];o({particleCount:18,spread:360,startVelocity:32,gravity:.55,decay:.92,ticks:140,shapes:r,scalar:e,origin:{y:.45}}),o({particleCount:70,spread:360,startVelocity:38,gravity:.6,decay:.91,ticks:120,colors:t,scalar:.9,origin:{y:.45}}),n.setTimeout(function(){o({particleCount:10,angle:60,spread:50,startVelocity:45,origin:{x:0,y:.7},shapes:r,scalar:e}),o({particleCount:10,angle:120,spread:50,startVelocity:45,origin:{x:1,y:.7},shapes:r,scalar:e})},250)}function W(){var e=2.4,r=[k("🧧",e)],t=["🌸","🌼"].map(function(i){return k(i,e*.8)}),a=["#d4141c","#ffcc00","#ff4d4d","#ffd700","#fff1a8"];o({particleCount:60,spread:120,startVelocity:45,origin:{y:.65},colors:["#ffd700","#ffcc00","#fff1a8"],shapes:["star","circle"],scalar:1.1}),E(3500,3,function(){o({particleCount:1,startVelocity:0,ticks:320,gravity:.5,drift:v(-.5,.5),origin:{x:Math.random(),y:-.05},shapes:Math.random()<.55?r:t,scalar:e}),o({particleCount:3,startVelocity:0,ticks:260,gravity:.7,origin:{x:Math.random(),y:-.05},colors:a,shapes:["square","circle"],scalar:.9})})}function J(){var e=D("petal","M0 -10 C 6 -8 9 -2 7 4 C 5 9 1 10 0 7 C -1 10 -5 9 -7 4 C -9 -2 -6 -8 0 -10 Z"),r=["#ffb7c5","#ff9eb5","#ffc8d6","#ff8fab"],t=["#ffd23f","#ffc107","#ffe066"];E(5e3,2,function(){var a=Math.random()<.4;o({particleCount:2,startVelocity:0,ticks:400,gravity:.6,drift:v(-.8,.8),origin:{x:Math.random(),y:-.05},shapes:[e],colors:a?t:r,scalar:v(1.1,1.6)})})}function H(){var e=2,r=k("❄️",e),t={spread:360,ticks:140,gravity:.3,decay:.93,startVelocity:26,origin:{y:.4}};function a(){o(p({},t,{particleCount:18,shapes:[r],scalar:e})),o(p({},t,{particleCount:34,shapes:["circle"],colors:["#ffffff","#dff4ff","#b3e5ff"],scalar:.8}))}n.setTimeout(a,0),n.setTimeout(a,180)}function Y(){var e=2.4,r=["🏮","🏮","🥮"].map(function(t){return k(t,e)});E(2500,6,function(){o({particleCount:1,angle:90,spread:30,startVelocity:v(14,22),decay:.97,gravity:-.12,ticks:360,drift:v(-.3,.3),origin:{x:v(.05,.95),y:1.05},shapes:r,scalar:e,flat:!0})})}var C=null,g=null,V=0;function I(){return n.Fireworks&&(n.Fireworks.Fireworks||n.Fireworks.default)}function Z(){if(I())return Promise.resolve(I());if(C)return C;var e=n.INIT_FX&&n.INIT_FX.assets&&n.INIT_FX.assets.fireworks;return e?(C=new Promise(function(r,t){var a=l.createElement("script");a.src=e,a.async=!0,a.onload=function(){I()?r(I()):t(new Error("fireworks-js not available"))},a.onerror=function(){t(new Error("fireworks-js failed to load"))},l.head.appendChild(a)}).catch(function(r){throw C=null,r}),C):Promise.reject(new Error("fireworks-js URL missing"))}function $(e){var r=Math.max(2e3,Math.min(2e4,Number(e)||6e3));Z().then(function(t){function a(h,s){n.clearTimeout(V),V=n.setTimeout(function(){g&&g.show===h&&(g=null),s.style.opacity="0",h.waitStop(!0).then(function(){s.parentNode&&s.parentNode.removeChild(s)})},r)}if(g){a(g.show,g.holder);return}var i=l.createElement("div");i.className="init-fx-fireworks",i.setAttribute("aria-hidden","true"),i.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;z-index:"+j+";pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(30,20,70,.55),rgba(4,8,28,.7));opacity:0;transition:opacity .6s ease;",l.body.appendChild(i),n.requestAnimationFrame(function(){i.style.opacity="1"});var c=new t(i,{autoresize:!0,opacity:.5,acceleration:1.05,friction:.97,gravity:1.5,particles:70,traceLength:3,traceSpeed:10,explosion:6,intensity:32,flickering:50,lineStyle:"round",hue:{min:0,max:360},delay:{min:25,max:50},rocketsPoint:{min:20,max:80},lineWidth:{explosion:{min:1,max:3},trace:{min:1,max:2}},brightness:{min:50,max:80},decay:{min:.015,max:.03},mouse:{click:!1,move:!1,max:1},sound:{enabled:!1}});g={show:c,holder:i},c.start(),a(c,i)}).catch(function(){O()})}p(INIT_FX_EFFECTS,{firework:O,starlightBurst:B,emojiRain:w,schoolPride:K,celebrationBurst:G,heartRain:z,cannonBlast:U,halloweenBurst:q,luckyMoney:W,blossomRain:J,snowBurst:H,lanternRise:Y,fireworksShow:$});var Q={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1,PRE:1,SVG:1,MATH:1,INPUT:1,SELECT:1,OPTION:1,BUTTON:1,TITLE:1,TEMPLATE:1},A="data-fx-keyword-processed",m;function ee(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function te(){var e=n.FX_KEYWORDS,r=[];if(!e||typeof e!="object"||(Object.keys(e).forEach(function(s){(e[s]||[]).forEach(function(f){if(f&&f.keyword){var u=String(f.keyword);r.push({kw:u,kwLower:u.toLowerCase(),effect:s,emoji:f.emoji||null})}})}),!r.length))return null;var t=new Map;r.forEach(function(s){var f=t.get(s.kwLower);(!f||s.kw.length>f.kw.length)&&t.set(s.kwLower,s)});var a=Array.from(t.values()).sort(function(s,f){return f.kw.length-s.kw.length}),i=a.map(function(s){return ee(s.kw)}).join("|"),c,h=!1;try{c=new RegExp("(?<![\\p{L}\\p{N}_])("+i+")(?![\\p{L}\\p{N}_])","giu")}catch{c=new RegExp("(^|[^\\p{L}\\p{N}_])("+i+")(?![\\p{L}\\p{N}_])","giu"),h=!0}return{regex:c,prefixGroup:h,lookup:new Map(a.map(function(s){return[s.kwLower,s]}))}}function re(e){e.__fxKwDelegated||(e.__fxKwDelegated=!0,e.addEventListener("click",function(r){var t=r.target&&r.target.closest?r.target.closest("a.fx-keyword"):null;t&&(r.preventDefault(),d(t.dataset.effect||"",t.dataset.emoji||null))}))}function X(e){if(m===void 0&&(m=te()),!(!m||!e)){var r=m.regex,t=m.lookup,a=m.prefixGroup;re(l.body);for(var i=l.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:function(f){var u=f.parentElement;return!f.nodeValue||!u||Q[u.tagName]||u.isContentEditable||u.closest("a, [contenteditable], .fx-no-keywords")||u.hasAttribute(A)?NodeFilter.FILTER_REJECT:(r.lastIndex=0,r.test(f.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)}}),c=[],h=new Set,s=i.nextNode();s;s=i.nextNode())c.push(s);c.forEach(function(f){var u=f.nodeValue,N=l.createDocumentFragment(),x=0,T;for(r.lastIndex=0;T=r.exec(u);){var ne=a?T[1]:"",S=a?T[2]:T[1],R=T.index+ne.length;R>x&&N.appendChild(l.createTextNode(u.slice(x,R)));var F=t.get(S.toLowerCase()),y=l.createElement("a");y.href="#",y.className="fx-keyword",y.setAttribute("role","button"),y.dataset.effect=F?F.effect:"",F&&F.emoji&&(y.dataset.emoji=F.emoji),y.textContent=S,N.appendChild(y),x=R+S.length,r.lastIndex=x}x<u.length&&N.appendChild(l.createTextNode(u.slice(x)));var M=f.parentNode;M.replaceChild(N,f),M.nodeType===1&&h.add(M)}),h.forEach(function(f){f.setAttribute(A,"1")})}}var _=null;function ae(e){var r=(e||l).querySelectorAll(".fx-shortcode");Array.prototype.forEach.call(r,function(t){if(!t.__fxBound){t.__fxBound=!0;var a=t.dataset.trigger||"click";if(a==="immediate")d(t.dataset.effect,t.dataset.emoji);else if(a==="click")t.addEventListener("click",function(i){i.preventDefault(),d(t.dataset.effect,t.dataset.emoji)}),t.tagName!=="A"&&t.tagName!=="BUTTON"&&t.addEventListener("keydown",function(i){(i.key==="Enter"||i.key===" ")&&(i.preventDefault(),d(t.dataset.effect,t.dataset.emoji))});else if(a==="hover")t.addEventListener("mouseenter",function(){d(t.dataset.effect,t.dataset.emoji)});else if(a==="in-view"){if(!("IntersectionObserver"in n)){d(t.dataset.effect,t.dataset.emoji);return}_||(_=new IntersectionObserver(function(i){i.forEach(function(c){c.isIntersecting&&(_.unobserve(c.target),d(c.target.dataset.effect,c.target.dataset.emoji))})},{threshold:.3})),_.observe(t)}}})}function L(e){e=e||l.body,X(e),ae(e)}n.FXEngine.scan=L,Object.keys(INIT_FX_EFFECTS).forEach(function(e){e in n||(n[e]=INIT_FX_EFFECTS[e])}),n.replaceFXKeywordsInDOM=n.replaceFXKeywordsInDOM||X,l.readyState==="loading"?l.addEventListener("DOMContentLoaded",function(){L()}):L()})(window,document);
+/**
+ * Init FX Engine — effect registry, public API, keyword triggers and shortcode/block triggers.
+ *
+ * Từ 2.0.2 file này chỉ được tải khi trang thực sự cần (có từ khóa, shortcode, block FX Trigger,
+ * hoặc lời chào theo mùa). Phần định dạng nội tuyến + spoiler đã tách sang fx-inline.js.
+ *
+ * Public API:
+ *   FXEngine.trigger( name, options )   — chạy 1 hiệu ứng.
+ *   FXEngine.register( name, fn )       — đăng ký hiệu ứng riêng.
+ *   FXEngine.effects()                  — danh sách hiệu ứng.
+ *   FXEngine.scan( root )               — quét lại từ khóa + shortcode trong vùng DOM mới (AJAX...).
+ *   window.runEffect( name, options )   — tên cũ, vẫn giữ để tương thích.
+ */
+
+// Dùng var (không dùng const/let ở top-level) để file có lỡ bị nạp 2 lần cũng không lỗi redeclare.
+var INIT_FX_EFFECTS = window.INIT_FX_EFFECTS = window.INIT_FX_EFFECTS || {};
+
+( function ( window, document ) {
+	'use strict';
+
+	var Z_INDEX = 1000;
+
+	function runEffect( name, options ) {
+		var effect = INIT_FX_EFFECTS[ name ];
+
+		if ( typeof effect === 'function' ) {
+			effect( options );
+		} else if ( window.console ) {
+			window.console.warn( '[Init FX Engine] Unknown effect:', name );
+		}
+	}
+
+	window.runEffect = runEffect;
+
+	window.FXEngine = window.FXEngine || {};
+	window.FXEngine.trigger = runEffect;
+	window.FXEngine.register = function ( name, fn ) {
+		if ( name && typeof fn === 'function' ) {
+			INIT_FX_EFFECTS[ name ] = fn;
+		}
+	};
+	window.FXEngine.effects = function () {
+		return Object.keys( INIT_FX_EFFECTS );
+	};
+
+	// =====================================================================
+	// Helpers
+	// =====================================================================
+
+	function hasConfetti() {
+		return typeof window.confetti === 'function';
+	}
+
+	// Gọi confetti với zIndex mặc định thống nhất cho mọi hiệu ứng.
+	function fx( opts ) {
+		if ( ! hasConfetti() ) {
+			return null;
+		}
+		if ( opts.zIndex === undefined ) {
+			opts.zIndex = Z_INDEX;
+		}
+		return window.confetti( opts );
+	}
+
+	function extend( target ) {
+		for ( var i = 1; i < arguments.length; i++ ) {
+			var src = arguments[ i ];
+			for ( var key in src ) {
+				if ( Object.prototype.hasOwnProperty.call( src, key ) ) {
+					target[ key ] = src[ key ];
+				}
+			}
+		}
+		return target;
+	}
+
+	function rand( min, max ) {
+		return Math.random() * ( max - min ) + min;
+	}
+
+	// confetti.shapeFromText/shapeFromPath tạo canvas + bitmap mỗi lần gọi → cache lại.
+	var shapeCache = window.__initFxShapeCache = window.__initFxShapeCache || new Map();
+
+	function textShape( text, scalar ) {
+		var key = 't|' + text + '|' + scalar;
+		var shape = shapeCache.get( key );
+		if ( ! shape ) {
+			shape = window.confetti.shapeFromText( { text: text, scalar: scalar } );
+			shapeCache.set( key, shape );
+		}
+		return shape;
+	}
+
+	function pathShape( key, path, matrix ) {
+		var shape = shapeCache.get( 'p|' + key );
+		if ( ! shape ) {
+			shape = window.confetti.shapeFromPath( matrix ? { path: path, matrix: matrix } : { path: path } );
+			shapeCache.set( 'p|' + key, shape );
+		}
+		return shape;
+	}
+
+	// Chạy fn mỗi khung hình trong `duration` ms, cứ `every` khung mới phát 1 lần (nhẹ CPU).
+	function loop( duration, every, fn ) {
+		var end = Date.now() + duration;
+		var tick = 0;
+
+		( function frame() {
+			if ( tick++ % every === 0 ) {
+				fn( end - Date.now() );
+			}
+			if ( Date.now() < end ) {
+				window.requestAnimationFrame( frame );
+			}
+		} )();
+	}
+
+	// =====================================================================
+	// Classic effects
+	// =====================================================================
+
+	function firework() {
+		var duration = 5000;
+		var end = Date.now() + duration;
+		var defaults = { startVelocity: 30, spread: 360, ticks: 60 };
+
+		var interval = window.setInterval( function () {
+			var timeLeft = end - Date.now();
+			if ( timeLeft <= 0 ) {
+				window.clearInterval( interval );
+				return;
+			}
+
+			var particleCount = 50 * ( timeLeft / duration );
+
+			fx( extend( {}, defaults, { particleCount: particleCount, origin: { x: rand( 0.1, 0.3 ), y: Math.random() - 0.2 } } ) );
+			fx( extend( {}, defaults, { particleCount: particleCount, origin: { x: rand( 0.7, 0.9 ), y: Math.random() - 0.2 } } ) );
+		}, 250 );
+	}
+
+	function starlightBurst() {
+		var defaults = {
+			spread: 360,
+			ticks: 50,
+			gravity: 0,
+			decay: 0.94,
+			startVelocity: 30,
+			colors: [ '#FFE400', '#FFBD00', '#E89400', '#FFCA6C', '#FDFFB8' ],
+		};
+
+		function shoot() {
+			fx( extend( {}, defaults, { particleCount: 40, scalar: 1.2, shapes: [ 'star' ] } ) );
+			fx( extend( {}, defaults, { particleCount: 10, scalar: 0.75, shapes: [ 'circle' ] } ) );
+		}
+
+		window.setTimeout( shoot, 0 );
+		window.setTimeout( shoot, 100 );
+		window.setTimeout( shoot, 200 );
+	}
+
+	function emojiRain( emoji ) {
+		var scalar = 2;
+		var shape = textShape( typeof emoji === 'string' && emoji ? emoji : '😂', scalar );
+		var defaults = {
+			spread: 360,
+			ticks: 60,
+			gravity: 0,
+			decay: 0.96,
+			startVelocity: 20,
+			shapes: [ shape ],
+			scalar: scalar,
+		};
+
+		function shoot() {
+			fx( extend( {}, defaults, { particleCount: 30 } ) );
+			fx( extend( {}, defaults, { particleCount: 5, flat: true } ) );
+			fx( extend( {}, defaults, { particleCount: 15, scalar: scalar / 2, shapes: [ 'circle' ] } ) );
+		}
+
+		window.setTimeout( shoot, 0 );
+		window.setTimeout( shoot, 100 );
+		window.setTimeout( shoot, 200 );
+	}
+
+	function schoolPride() {
+		var colors = [ '#bb0000', '#ffffff' ];
+
+		loop( 5000, 1, function () {
+			fx( { particleCount: 2, angle: 60, spread: 55, origin: { x: 0 }, colors: colors } );
+			fx( { particleCount: 2, angle: 120, spread: 55, origin: { x: 1 }, colors: colors } );
+		} );
+	}
+
+	function celebrationBurst() {
+		loop( 5000, 1, function () {
+			fx( { particleCount: 7, angle: 60, spread: 55, origin: { x: 0 } } );
+			fx( { particleCount: 7, angle: 120, spread: 55, origin: { x: 1 } } );
+		} );
+	}
+
+	function heartRain() {
+		var heart = pathShape(
+			'heart',
+			'M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z',
+			[ 0.03333333333333333, 0, 0, 0.03333333333333333, -5.566666666666666, -5.533333333333333 ]
+		);
+
+		loop( 4000, 1, function () {
+			fx( {
+				scalar: 2,
+				spread: 180,
+				particleCount: 3,
+				origin: { y: -0.1 },
+				startVelocity: -35,
+				shapes: [ heart ],
+				colors: [ '#f93963', '#a10864', '#ee0b93' ],
+			} );
+		} );
+	}
+
+	function cannonBlast() {
+		fx( {
+			particleCount: 120,
+			spread: 90,
+			startVelocity: 40,
+			gravity: 0.7,
+			scalar: 1.2,
+			origin: { y: 0.6 },
+		} );
+	}
+
+	// =====================================================================
+	// Seasonal effects (2.0.1, làm mới ở 2.0.2)
+	// =====================================================================
+
+	// 🎃 Halloween: bí ngô, ma, dơi bung ra rồi lộn nhào rơi xuống + kim tuyến cam/tím/xanh độc.
+	function halloweenBurst() {
+		var scalar = 2.6;
+		var shapes = [ '🎃', '👻', '🦇' ].map( function ( t ) {
+			return textShape( t, scalar );
+		} );
+		var colors = [ '#ff7518', '#8e3fd6', '#ffb347', '#39ff14', '#2b1b3f' ];
+
+		fx( { particleCount: 18, spread: 360, startVelocity: 32, gravity: 0.55, decay: 0.92, ticks: 140, shapes: shapes, scalar: scalar, origin: { y: 0.45 } } );
+		fx( { particleCount: 70, spread: 360, startVelocity: 38, gravity: 0.6, decay: 0.91, ticks: 120, colors: colors, scalar: 0.9, origin: { y: 0.45 } } );
+
+		window.setTimeout( function () {
+			fx( { particleCount: 10, angle: 60, spread: 50, startVelocity: 45, origin: { x: 0, y: 0.7 }, shapes: shapes, scalar: scalar } );
+			fx( { particleCount: 10, angle: 120, spread: 50, startVelocity: 45, origin: { x: 1, y: 0.7 }, shapes: shapes, scalar: scalar } );
+		}, 250 );
+	}
+
+	// 🧧 Tết: bao lì xì lật lộn rơi xuống, hoa đào/mai + kim tuyến đỏ vàng, mở màn bằng 1 chùm vàng.
+	function luckyMoney() {
+		var scalar = 2.4;
+		var envelopes = [ textShape( '🧧', scalar ) ];
+		var flowers = [ '🌸', '🌼' ].map( function ( t ) {
+			return textShape( t, scalar * 0.8 );
+		} );
+		var colors = [ '#d4141c', '#ffcc00', '#ff4d4d', '#ffd700', '#fff1a8' ];
+
+		fx( { particleCount: 60, spread: 120, startVelocity: 45, origin: { y: 0.65 }, colors: [ '#ffd700', '#ffcc00', '#fff1a8' ], shapes: [ 'star', 'circle' ], scalar: 1.1 } );
+
+		loop( 3500, 3, function () {
+			fx( {
+				particleCount: 1,
+				startVelocity: 0,
+				ticks: 320,
+				gravity: 0.5,
+				drift: rand( -0.5, 0.5 ),
+				origin: { x: Math.random(), y: -0.05 },
+				shapes: Math.random() < 0.55 ? envelopes : flowers,
+				scalar: scalar,
+			} );
+			fx( {
+				particleCount: 3,
+				startVelocity: 0,
+				ticks: 260,
+				gravity: 0.7,
+				origin: { x: Math.random(), y: -0.05 },
+				colors: colors,
+				shapes: [ 'square', 'circle' ],
+				scalar: 0.9,
+			} );
+		} );
+	}
+
+	// 🌸 Tết: mưa cánh hoa đào & hoa mai (vẽ bằng path → lật lượn tự nhiên như cánh hoa thật).
+	function blossomRain() {
+		var petal = pathShape( 'petal', 'M0 -10 C 6 -8 9 -2 7 4 C 5 9 1 10 0 7 C -1 10 -5 9 -7 4 C -9 -2 -6 -8 0 -10 Z' );
+		var peach = [ '#ffb7c5', '#ff9eb5', '#ffc8d6', '#ff8fab' ];
+		var apricot = [ '#ffd23f', '#ffc107', '#ffe066' ];
+
+		loop( 5000, 2, function () {
+			var isApricot = Math.random() < 0.4;
+			fx( {
+				particleCount: 2,
+				startVelocity: 0,
+				ticks: 400,
+				gravity: 0.6,
+				drift: rand( -0.8, 0.8 ),
+				origin: { x: Math.random(), y: -0.05 },
+				shapes: [ petal ],
+				colors: isApricot ? apricot : peach,
+				scalar: rand( 1.1, 1.6 ),
+			} );
+		} );
+	}
+
+	// ❄️ Giáng sinh: bông tuyết bung ra từ giữa màn hình.
+	function snowBurst() {
+		var scalar = 2;
+		var flake = textShape( '❄️', scalar );
+		var defaults = {
+			spread: 360,
+			ticks: 140,
+			gravity: 0.3,
+			decay: 0.93,
+			startVelocity: 26,
+			origin: { y: 0.4 },
+		};
+
+		function shoot() {
+			fx( extend( {}, defaults, { particleCount: 18, shapes: [ flake ], scalar: scalar } ) );
+			fx( extend( {}, defaults, { particleCount: 34, shapes: [ 'circle' ], colors: [ '#ffffff', '#dff4ff', '#b3e5ff' ], scalar: 0.8 } ) );
+		}
+
+		window.setTimeout( shoot, 0 );
+		window.setTimeout( shoot, 180 );
+	}
+
+	// 🏮 Trung Thu: đèn lồng bay lên từ dưới đáy màn hình.
+	function lanternRise() {
+		var scalar = 2.4;
+		var shapes = [ '🏮', '🏮', '🥮' ].map( function ( t ) {
+			return textShape( t, scalar );
+		} );
+
+		loop( 2500, 6, function () {
+			fx( {
+				particleCount: 1,
+				angle: 90,
+				spread: 30,
+				startVelocity: rand( 14, 22 ),
+				decay: 0.97,
+				gravity: -0.12,
+				ticks: 360,
+				drift: rand( -0.3, 0.3 ),
+				origin: { x: rand( 0.05, 0.95 ), y: 1.05 },
+				shapes: shapes,
+				scalar: scalar,
+				flat: true,
+			} );
+		} );
+	}
+
+	// 🎆 Pháo hoa thật (fireworks-js, MIT) — chỉ tải thư viện khi thực sự cần (lazy load ~10KB).
+	var fireworksLoader = null;
+	var fireworksCurrent = null;
+	var fireworksTimer = 0;
+
+	function getFireworksCtor() {
+		return window.Fireworks && ( window.Fireworks.Fireworks || window.Fireworks.default );
+	}
+
+	function loadFireworksLib() {
+		if ( getFireworksCtor() ) {
+			return Promise.resolve( getFireworksCtor() );
+		}
+		if ( fireworksLoader ) {
+			return fireworksLoader;
+		}
+
+		var src = window.INIT_FX && window.INIT_FX.assets && window.INIT_FX.assets.fireworks;
+		if ( ! src ) {
+			return Promise.reject( new Error( 'fireworks-js URL missing' ) );
+		}
+
+		fireworksLoader = new Promise( function ( resolve, reject ) {
+			var script = document.createElement( 'script' );
+			script.src = src;
+			script.async = true;
+			script.onload = function () {
+				if ( getFireworksCtor() ) {
+					resolve( getFireworksCtor() );
+				} else {
+					reject( new Error( 'fireworks-js not available' ) );
+				}
+			};
+			script.onerror = function () {
+				reject( new Error( 'fireworks-js failed to load' ) );
+			};
+			document.head.appendChild( script );
+		} ).catch( function ( err ) {
+			fireworksLoader = null; // Cho phép thử lại lần sau.
+			throw err;
+		} );
+
+		return fireworksLoader;
+	}
+
+	function fireworksShow( options ) {
+		var duration = Math.max( 2000, Math.min( 20000, Number( options ) || 6000 ) );
+
+		loadFireworksLib().then( function ( Fireworks ) {
+			function scheduleEnd( show, holder ) {
+				window.clearTimeout( fireworksTimer );
+				fireworksTimer = window.setTimeout( function () {
+					// Gọi lại trong lúc đang tắt dần → tạo show mới thay vì dùng show sắp đóng.
+					if ( fireworksCurrent && fireworksCurrent.show === show ) {
+						fireworksCurrent = null;
+					}
+					holder.style.opacity = '0';
+					show.waitStop( true ).then( function () {
+						if ( holder.parentNode ) {
+							holder.parentNode.removeChild( holder );
+						}
+					} );
+				}, duration );
+			}
+
+			// Đang bắn rồi → kéo dài show thay vì tạo thêm canvas mới.
+			// (Không dùng show.launch(): hàm này tự gọi waitStop() và sẽ kết thúc show sớm.)
+			if ( fireworksCurrent ) {
+				scheduleEnd( fireworksCurrent.show, fireworksCurrent.holder );
+				return;
+			}
+
+			var holder = document.createElement( 'div' );
+			holder.className = 'init-fx-fireworks';
+			holder.setAttribute( 'aria-hidden', 'true' );
+			// Nền "bầu trời đêm" mờ dần vào/ra → pháo hoa vẫn rực rỡ trên các theme nền trắng.
+			holder.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:' + Z_INDEX + ';pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(30,20,70,.55),rgba(4,8,28,.7));opacity:0;transition:opacity .6s ease;';
+			document.body.appendChild( holder );
+			window.requestAnimationFrame( function () {
+				holder.style.opacity = '1';
+			} );
+
+			var show = new Fireworks( holder, {
+				autoresize: true,
+				opacity: 0.5,
+				acceleration: 1.05,
+				friction: 0.97,
+				gravity: 1.5,
+				particles: 70,
+				traceLength: 3,
+				traceSpeed: 10,
+				explosion: 6,
+				intensity: 32,
+				flickering: 50,
+				lineStyle: 'round',
+				hue: { min: 0, max: 360 },
+				delay: { min: 25, max: 50 },
+				rocketsPoint: { min: 20, max: 80 },
+				lineWidth: { explosion: { min: 1, max: 3 }, trace: { min: 1, max: 2 } },
+				brightness: { min: 50, max: 80 },
+				decay: { min: 0.015, max: 0.03 },
+				mouse: { click: false, move: false, max: 1 },
+				sound: { enabled: false },
+			} );
+
+			fireworksCurrent = { show: show, holder: holder };
+			show.start();
+			scheduleEnd( show, holder );
+		} ).catch( function () {
+			// Không tải được thư viện → dùng pháo hoa confetti sẵn có.
+			firework();
+		} );
+	}
+
+	extend( INIT_FX_EFFECTS, {
+		firework: firework,
+		starlightBurst: starlightBurst,
+		emojiRain: emojiRain,
+		schoolPride: schoolPride,
+		celebrationBurst: celebrationBurst,
+		heartRain: heartRain,
+		cannonBlast: cannonBlast,
+		halloweenBurst: halloweenBurst,
+		luckyMoney: luckyMoney,
+		blossomRain: blossomRain,
+		snowBurst: snowBurst,
+		lanternRise: lanternRise,
+		fireworksShow: fireworksShow,
+	} );
+
+	// =====================================================================
+	// Keyword triggers
+	// =====================================================================
+
+	var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, SVG: 1, MATH: 1, INPUT: 1, SELECT: 1, OPTION: 1, BUTTON: 1, TITLE: 1, TEMPLATE: 1 };
+	var PROCESSED_ATTR = 'data-fx-keyword-processed';
+	var keywordMatcher;
+
+	function escapeRx( s ) {
+		return s.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
+	}
+
+	// Dựng regex 1 lần. Ưu tiên lookbehind Unicode; trình duyệt cũ (Safari < 16.4) không hỗ trợ
+	// → fallback dùng nhóm tiền tố, không làm chết cả file như trước.
+	function buildKeywordMatcher() {
+		var source = window.FX_KEYWORDS;
+		var all = [];
+
+		if ( ! source || typeof source !== 'object' ) {
+			return null;
+		}
+
+		Object.keys( source ).forEach( function ( effect ) {
+			( source[ effect ] || [] ).forEach( function ( entry ) {
+				if ( entry && entry.keyword ) {
+					var kw = String( entry.keyword );
+					all.push( { kw: kw, kwLower: kw.toLowerCase(), effect: effect, emoji: entry.emoji || null } );
+				}
+			} );
+		} );
+
+		if ( ! all.length ) {
+			return null;
+		}
+
+		// Dedup (ưu tiên chuỗi dài hơn), sort dài → ngắn để tránh match bán phần.
+		var byKey = new Map();
+		all.forEach( function ( item ) {
+			var prev = byKey.get( item.kwLower );
+			if ( ! prev || item.kw.length > prev.kw.length ) {
+				byKey.set( item.kwLower, item );
+			}
+		} );
+
+		var list = Array.from( byKey.values() ).sort( function ( a, b ) {
+			return b.kw.length - a.kw.length;
+		} );
+		var alternation = list.map( function ( i ) {
+			return escapeRx( i.kw );
+		} ).join( '|' );
+		var regex;
+		var prefixGroup = false;
+
+		try {
+			regex = new RegExp( '(?<![\\p{L}\\p{N}_])(' + alternation + ')(?![\\p{L}\\p{N}_])', 'giu' );
+		} catch ( e ) {
+			regex = new RegExp( '(^|[^\\p{L}\\p{N}_])(' + alternation + ')(?![\\p{L}\\p{N}_])', 'giu' );
+			prefixGroup = true;
+		}
+
+		return {
+			regex: regex,
+			prefixGroup: prefixGroup,
+			lookup: new Map( list.map( function ( i ) {
+				return [ i.kwLower, i ];
+			} ) ),
+		};
+	}
+
+	function bindKeywordClicks( root ) {
+		if ( root.__fxKwDelegated ) {
+			return;
+		}
+		root.__fxKwDelegated = true;
+
+		root.addEventListener( 'click', function ( e ) {
+			var a = e.target && e.target.closest ? e.target.closest( 'a.fx-keyword' ) : null;
+			if ( ! a ) {
+				return;
+			}
+			e.preventDefault();
+			runEffect( a.dataset.effect || '', a.dataset.emoji || null );
+		} );
+	}
+
+	function replaceKeywords( root ) {
+		if ( keywordMatcher === undefined ) {
+			keywordMatcher = buildKeywordMatcher();
+		}
+		if ( ! keywordMatcher || ! root ) {
+			return;
+		}
+
+		var regex = keywordMatcher.regex;
+		var lookup = keywordMatcher.lookup;
+		var prefixGroup = keywordMatcher.prefixGroup;
+
+		bindKeywordClicks( document.body );
+
+		var walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT, {
+			acceptNode: function ( node ) {
+				var p = node.parentElement;
+				if ( ! node.nodeValue || ! p || SKIP_TAGS[ p.tagName ] ) {
+					return NodeFilter.FILTER_REJECT;
+				}
+				if ( p.isContentEditable || p.closest( 'a, [contenteditable], .fx-no-keywords' ) || p.hasAttribute( PROCESSED_ATTR ) ) {
+					return NodeFilter.FILTER_REJECT;
+				}
+				regex.lastIndex = 0;
+				return regex.test( node.nodeValue ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+			},
+		} );
+
+		var nodes = [];
+		var toMark = new Set();
+		for ( var n = walker.nextNode(); n; n = walker.nextNode() ) {
+			nodes.push( n );
+		}
+
+		nodes.forEach( function ( textNode ) {
+			var text = textNode.nodeValue;
+			var frag = document.createDocumentFragment();
+			var last = 0;
+			var m;
+
+			regex.lastIndex = 0;
+			while ( ( m = regex.exec( text ) ) ) {
+				var prefix = prefixGroup ? m[ 1 ] : '';
+				var matched = prefixGroup ? m[ 2 ] : m[ 1 ];
+				var start = m.index + prefix.length;
+
+				if ( start > last ) {
+					frag.appendChild( document.createTextNode( text.slice( last, start ) ) );
+				}
+
+				var meta = lookup.get( matched.toLowerCase() );
+				var a = document.createElement( 'a' );
+				a.href = '#';
+				a.className = 'fx-keyword';
+				a.setAttribute( 'role', 'button' );
+				a.dataset.effect = meta ? meta.effect : '';
+				if ( meta && meta.emoji ) {
+					a.dataset.emoji = meta.emoji;
+				}
+				a.textContent = matched; // Giữ nguyên hoa/thường như trong nội dung.
+
+				frag.appendChild( a );
+				last = start + matched.length;
+				regex.lastIndex = last;
+			}
+
+			if ( last < text.length ) {
+				frag.appendChild( document.createTextNode( text.slice( last ) ) );
+			}
+
+			var parent = textNode.parentNode;
+			parent.replaceChild( frag, textNode );
+			if ( parent.nodeType === 1 ) {
+				toMark.add( parent );
+			}
+		} );
+
+		// Đánh dấu để không quét lại cùng vùng.
+		toMark.forEach( function ( el ) {
+			el.setAttribute( PROCESSED_ATTR, '1' );
+		} );
+	}
+
+	// =====================================================================
+	// Shortcode / block triggers
+	// =====================================================================
+
+	var inViewObserver = null;
+
+	function bindTriggers( root ) {
+		var els = ( root || document ).querySelectorAll( '.fx-shortcode' );
+
+		Array.prototype.forEach.call( els, function ( el ) {
+			if ( el.__fxBound ) {
+				return;
+			}
+			el.__fxBound = true;
+
+			var trigger = el.dataset.trigger || 'click';
+
+			if ( trigger === 'immediate' ) {
+				runEffect( el.dataset.effect, el.dataset.emoji );
+			} else if ( trigger === 'click' ) {
+				el.addEventListener( 'click', function ( e ) {
+					e.preventDefault();
+					runEffect( el.dataset.effect, el.dataset.emoji );
+				} );
+				// Phần tử không phải <a>/<button> (đã có role=button + tabindex) → hỗ trợ Enter/Space.
+				if ( el.tagName !== 'A' && el.tagName !== 'BUTTON' ) {
+					el.addEventListener( 'keydown', function ( e ) {
+						if ( e.key === 'Enter' || e.key === ' ' ) {
+							e.preventDefault();
+							runEffect( el.dataset.effect, el.dataset.emoji );
+						}
+					} );
+				}
+			} else if ( trigger === 'hover' ) {
+				el.addEventListener( 'mouseenter', function () {
+					runEffect( el.dataset.effect, el.dataset.emoji );
+				} );
+			} else if ( trigger === 'in-view' ) {
+				if ( ! ( 'IntersectionObserver' in window ) ) {
+					runEffect( el.dataset.effect, el.dataset.emoji );
+					return;
+				}
+				// 1 IntersectionObserver dùng chung cho mọi phần tử "in-view".
+				if ( ! inViewObserver ) {
+					inViewObserver = new IntersectionObserver( function ( entries ) {
+						entries.forEach( function ( entry ) {
+							if ( ! entry.isIntersecting ) {
+								return;
+							}
+							inViewObserver.unobserve( entry.target );
+							runEffect( entry.target.dataset.effect, entry.target.dataset.emoji );
+						} );
+					}, { threshold: 0.3 } );
+				}
+				inViewObserver.observe( el );
+			}
+		} );
+	}
+
+	function scan( root ) {
+		root = root || document.body;
+		replaceKeywords( root );
+		bindTriggers( root );
+	}
+
+	window.FXEngine.scan = scan;
+
+	// Tương thích ngược: bản cũ khai báo các hàm này ở phạm vi global (firework(), cannonBlast()...,
+	// replaceFXKeywordsInDOM()). Giữ lại làm alias cho code tùy biến của người dùng.
+	Object.keys( INIT_FX_EFFECTS ).forEach( function ( name ) {
+		if ( ! ( name in window ) ) {
+			window[ name ] = INIT_FX_EFFECTS[ name ];
+		}
+	} );
+	window.replaceFXKeywordsInDOM = window.replaceFXKeywordsInDOM || replaceKeywords;
+
+	// Chạy được cả khi script bị trì hoãn (defer/async/delay JS của plugin cache) sau DOMContentLoaded.
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', function () {
+			scan();
+		} );
+	} else {
+		scan();
+	}
+}( window, document ) );

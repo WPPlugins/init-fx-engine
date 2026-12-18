@@ -1,9 +1,90 @@
-(function(){const s=window.INIT_FX?.preloader;if(!s?.enabled){document.documentElement.classList.remove("init-fx-preloading");return}const p="init_fx_preloader_seen";if(s.session_once)try{if(sessionStorage.getItem(p)==="1"){document.documentElement.classList.remove("init-fx-preloading");var l=document.getElementById("init-fx-preloader");l&&l.parentNode&&l.remove();var c=document.getElementById("init-fx-critical-preloader");c&&c.parentNode&&c.remove();return}sessionStorage.setItem(p,"1")}catch{}const o=s.style||"dot",m=s.bg||"#ffffff",b=t=>{if(!document.body){if(t.includes("#")){const e=t.replace("#","");if(e.length===6){const n=parseInt(e.substr(0,2),16),i=parseInt(e.substr(2,2),16),a=parseInt(e.substr(4,2),16);return(.299*n+.587*i+.114*a)/255<.5}}return!1}try{const e=document.createElement("div");e.style.color=t,e.style.position="absolute",e.style.visibility="hidden",document.body.appendChild(e);const n=getComputedStyle(e).color;document.body.removeChild(e);const i=n.match(/\d+/g);if(!i)return!1;const[a,y,v]=i.map(Number);return(.299*a+.587*y+.114*v)/255<.5}catch(e){return console.warn("isDark function failed:",e),!1}},u=m.indexOf("(")===-1?m.split(",").map(t=>t.trim()).filter(Boolean):[m],h=u.filter(t=>b(t)).length,r=h*2>=u.length&&h>0?"#ffffff":"#000000",g={dot:`
+// fx-preloader.js - Preloader animation + session_once.
+(function initPreloader() {
+    // Không cần wait config nữa vì đã pass sớm từ PHP
+    const config = window.INIT_FX?.preloader;
+    if (!config?.enabled) {
+        // Nếu không enable thì remove preloading state
+        document.documentElement.classList.remove('init-fx-preloading');
+        return;
+    }
+
+    // === ONLY ONCE PER SESSION ===
+    const SEEN_KEY = 'init_fx_preloader_seen';
+    if (config.session_once) {
+        try {
+            if (sessionStorage.getItem(SEEN_KEY) === '1') {
+                // Đã hiển thị trong session này → bỏ qua, dọn dẹp ngay
+                document.documentElement.classList.remove('init-fx-preloading');
+                var pre = document.getElementById('init-fx-preloader');
+                if (pre && pre.parentNode) pre.remove();
+                var critical = document.getElementById('init-fx-critical-preloader');
+                if (critical && critical.parentNode) critical.remove();
+                return;
+            }
+            // Đánh dấu đã hiển thị cho session hiện tại
+            sessionStorage.setItem(SEEN_KEY, '1');
+        } catch (e) {
+            // Nếu sessionStorage bị chặn, tiếp tục hiển thị như bình thường
+        }
+    }
+    // === END ONLY ONCE PER SESSION ===
+
+    const style = config.style || 'dot';
+    const bg = config.bg || '#ffffff';
+    
+    // Utility để detect màu dark/light - Safe version
+    const isDark = (color) => {
+        // Fallback nếu document.body chưa ready
+        if (!document.body) {
+            // Simple heuristic cho common colors
+            if (color.includes('#')) {
+                const hex = color.replace('#', '');
+                if (hex.length === 6) {
+                    const r = parseInt(hex.substr(0, 2), 16);
+                    const g = parseInt(hex.substr(2, 2), 16);
+                    const b = parseInt(hex.substr(4, 2), 16);
+                    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    return luminance < 0.5;
+                }
+            }
+            return false; // Default to light
+        }
+
+        try {
+            const dummy = document.createElement('div');
+            dummy.style.color = color;
+            dummy.style.position = 'absolute';
+            dummy.style.visibility = 'hidden';
+            document.body.appendChild(dummy);
+            
+            const computed = getComputedStyle(dummy).color;
+            document.body.removeChild(dummy);
+
+            const rgb = computed.match(/\d+/g);
+            if (!rgb) return false;
+
+            const [r, g, b] = rgb.map(Number);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance < 0.5;
+        } catch (e) {
+            console.warn('isDark function failed:', e);
+            return false; // Fallback to light
+        }
+    };
+
+    // Nền gradient ("#111, #333") → xét từng màu, đa số tối thì dùng chấm trắng (trước đây luôn ra chấm đen).
+    const bgColors = bg.indexOf('(') === -1 ? bg.split(',').map(c => c.trim()).filter(Boolean) : [bg];
+    const darkCount = bgColors.filter(c => isDark(c)).length;
+    const color = darkCount * 2 >= bgColors.length && darkCount > 0 ? '#ffffff' : '#000000';
+
+    // Style definitions cho từng loại preloader - ORIGINAL STYLES
+    const styleDefinitions = {
+        dot: `
             #init-fx-preloader span {
                 width: 10px;
                 height: 10px;
                 margin: 5px;
-                background: ${r};
+                background: ${color};
                 border-radius: 50%;
                 animation: dot-flash 1.2s infinite ease-in-out;
             }
@@ -13,11 +94,12 @@
                 0%, 80%, 100% { opacity: 0.3; transform: scale(0.9); }
                 40% { opacity: 1; transform: scale(1.2); }
             }
-        `,bar:`
+        `,
+        bar: `
             #init-fx-preloader .bar {
                 width: 60%;
                 height: 4px;
-                background: rgba(${r==="#000000"?"0,0,0":"255,255,255"}, 0.2);
+                background: rgba(${color === '#000000' ? '0,0,0' : '255,255,255'}, 0.2);
                 position: relative;
                 overflow: hidden;
                 border-radius: 2px;
@@ -28,14 +110,15 @@
                 left: -40%;
                 width: 40%;
                 height: 100%;
-                background: ${r};
+                background: ${color};
                 animation: loading-bar 1.2s linear infinite;
             }
             @keyframes loading-bar {
                 0% { left: -40%; }
                 100% { left: 100%; }
             }
-        `,logo:`
+        `,
+        logo: `
             #init-fx-preloader img {
                 width: 100px;
                 height: 100px;
@@ -46,11 +129,12 @@
                 0%, 100% { transform: scale(1); opacity: 1; }
                 50% { transform: scale(1.2); opacity: 0.6; }
             }
-        `,flower:`
+        `,
+        flower: `
             #init-fx-preloader .flower {
                 width: 24px;
                 height: 24px;
-                background: ${r};
+                background: ${color};
                 border-radius: 50%;
                 animation: flower-bloom 1.4s ease-in-out infinite;
             }
@@ -58,11 +142,12 @@
                 0%, 100% { transform: scale(0.6); opacity: 0.4; }
                 50% { transform: scale(1.4); opacity: 1; }
             }
-        `,spinner:`
+        `,
+        spinner: `
             #init-fx-preloader .spinner {
                 width: 32px;
                 height: 32px;
-                border: 4px solid ${r};
+                border: 4px solid ${color};
                 border-top-color: transparent;
                 border-radius: 50%;
                 animation: spin 1s linear infinite;
@@ -70,7 +155,8 @@
             @keyframes spin {
                 to { transform: rotate(360deg); }
             }
-        `,emoji:`
+        `,
+        emoji: `
             #init-fx-preloader .emoji {
                 font-size: 2.5rem;
                 animation: bounce 1.2s ease-in-out infinite;
@@ -79,4 +165,154 @@
                 0%, 100% { transform: translateY(0); }
                 50% { transform: translateY(-12px); }
             }
-        `},f=document.createElement("style");f.id="init-fx-preloader-animations",f.textContent=g[o]||"",document.head.appendChild(f);function x(){let t=document.getElementById("init-fx-preloader");if(t?t.style.zIndex="999999999":(t=document.createElement("div"),t.id="init-fx-preloader",t.style.zIndex="999999999",document.body?document.body.appendChild(t):document.documentElement.appendChild(t)),t.innerHTML="",o==="dot")for(let e=0;e<3;e++)t.appendChild(document.createElement("span"));else if(o==="bar"){const e=document.createElement("div");e.className="bar",t.appendChild(e)}else if(o==="logo"){const e=document.querySelector('link[rel="apple-touch-icon"]')?.href||document.querySelector('link[rel="icon"][sizes="192x192"]')?.href||document.querySelector('link[rel="icon"]')?.href;if(e){const n=document.createElement("img");n.src=e,n.alt="Loading...",t.appendChild(n)}}else if(o==="flower"){const e=document.createElement("div");e.className="flower",t.appendChild(e)}else if(o==="spinner"){const e=document.createElement("div");e.className="spinner",t.appendChild(e)}else if(o==="emoji"){const e=document.createElement("div");e.className="emoji";const n=["😎","🚀","🌸","✨","💫"];e.textContent=n[Math.floor(Math.random()*n.length)],t.appendChild(e)}return t}function E(){const t=document.getElementById("init-fx-preloader"),e=document.getElementById("init-fx-preloader-animations"),n=document.getElementById("init-fx-critical-preloader");t&&(t.style.pointerEvents="none",t.style.transition="opacity 1.2s cubic-bezier(0.4, 0.0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)",requestAnimationFrame(()=>{t.style.opacity="0",t.style.transform="scale(1.02)"}),setTimeout(()=>{document.documentElement.classList.remove("init-fx-preloading")},400),setTimeout(()=>{t&&t.parentNode&&(t.style.visibility="hidden",t.remove()),e&&e.parentNode&&e.remove(),n&&n.parentNode&&n.remove()},1300))}function d(){if(!document.body){setTimeout(d,10);return}const t=performance.now(),e=800;x();const n=()=>{const i=performance.now()-t,a=Math.max(500,e-i);setTimeout(E,a)};document.readyState==="complete"?n():window.addEventListener("load",n,{once:!0})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",d,{once:!0}):document.body?d():setTimeout(d,10)})();
+        `
+    };
+
+    // Inject thêm CSS cho animation
+    const additionalCSS = document.createElement('style');
+    additionalCSS.id = 'init-fx-preloader-animations';
+    additionalCSS.textContent = styleDefinitions[style] || '';
+    document.head.appendChild(additionalCSS);
+
+    function setupPreloader() {
+        let preloader = document.getElementById('init-fx-preloader');
+        
+        // Nếu preloader chưa có (fallback)
+        if (!preloader) {
+            preloader = document.createElement('div');
+            preloader.id = 'init-fx-preloader';
+            
+            // ONLY FIX Z-INDEX - add inline style để ensure z-index
+            preloader.style.zIndex = '999999999';
+            
+            // Safe append - check if body exists
+            if (document.body) {
+                document.body.appendChild(preloader);
+            } else {
+                // Fallback: append to documentElement if body not ready
+                document.documentElement.appendChild(preloader);
+            }
+        } else {
+            // Ensure existing preloader has correct z-index
+            preloader.style.zIndex = '999999999';
+        }
+
+        // Clear và setup content - ORIGINAL LOGIC
+        preloader.innerHTML = '';
+
+        // Add content theo style
+        if (style === 'dot') {
+            for (let i = 0; i < 3; i++) {
+                preloader.appendChild(document.createElement('span'));
+            }
+        } else if (style === 'bar') {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            preloader.appendChild(bar);
+        } else if (style === 'logo') {
+            const favicon =
+                document.querySelector('link[rel="apple-touch-icon"]')?.href ||
+                document.querySelector('link[rel="icon"][sizes="192x192"]')?.href ||
+                document.querySelector('link[rel="icon"]')?.href;
+            if (favicon) {
+                const img = document.createElement('img');
+                img.src = favicon;
+                img.alt = 'Loading...';
+                preloader.appendChild(img);
+            }
+        } else if (style === 'flower') {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            preloader.appendChild(flower);
+        } else if (style === 'spinner') {
+            const spinner = document.createElement('div');
+            spinner.className = 'spinner';
+            preloader.appendChild(spinner);
+        } else if (style === 'emoji') {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            const emojis = ['😎', '🚀', '🌸', '✨', '💫'];
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            preloader.appendChild(emoji);
+        }
+
+        return preloader;
+    }
+
+    function hidePreloader() {
+        const preloader = document.getElementById('init-fx-preloader');
+        const animations = document.getElementById('init-fx-preloader-animations');
+        const criticalCSS = document.getElementById('init-fx-critical-preloader');
+
+        if (!preloader) return;
+
+        // MANUAL FADE OUT WITH JAVASCRIPT - NO CSS ANIMATION
+        preloader.style.pointerEvents = 'none';
+        preloader.style.transition = 'opacity 1.2s cubic-bezier(0.4, 0.0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)';
+        
+        // Start fade immediately
+        requestAnimationFrame(() => {
+            preloader.style.opacity = '0';
+            preloader.style.transform = 'scale(1.02)';
+        });
+        
+        // Show content với gentle transition
+        setTimeout(() => {
+            document.documentElement.classList.remove('init-fx-preloading');
+        }, 400);
+
+        // Complete cleanup sau khi transition done
+        setTimeout(() => {
+            if (preloader && preloader.parentNode) {
+                preloader.style.visibility = 'hidden';
+                preloader.remove();
+            }
+            if (animations && animations.parentNode) {
+                animations.remove();
+            }
+            if (criticalCSS && criticalCSS.parentNode) {
+                criticalCSS.remove();
+            }
+        }, 1300);
+    }
+
+    // Main execution với proper timing - ORIGINAL LOGIC
+    function run() {
+        // Đảm bảo body đã ready trước khi setup
+        if (!document.body) {
+            // Nếu body chưa ready, wait một chút
+            setTimeout(run, 10);
+            return;
+        }
+
+        const startTime = performance.now();
+        const MIN_SHOW_TIME = 800; // Minimum time để user nhìn thấy preloader
+
+        setupPreloader();
+
+        const handleLoadComplete = () => {
+            const elapsed = performance.now() - startTime;
+            const remainingTime = Math.max(500, MIN_SHOW_TIME - elapsed); // Đảm bảo user thấy preloader
+            
+            setTimeout(hidePreloader, remainingTime);
+        };
+
+        if (document.readyState === 'complete') {
+            handleLoadComplete();
+        } else {
+            window.addEventListener('load', handleLoadComplete, { once: true });
+        }
+    }
+
+    // Execute với better timing handling - ORIGINAL LOGIC
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run, { once: true });
+    } else {
+        // Nếu DOM đã ready nhưng body chưa có, wait
+        if (document.body) {
+            run();
+        } else {
+            setTimeout(run, 10);
+        }
+    }
+})();

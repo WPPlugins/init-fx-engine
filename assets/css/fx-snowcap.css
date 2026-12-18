@@ -1,1 +1,131 @@
-.init-fx-snowcap{--fx-sc-z: 2;--fx-sc-light: #fff;--fx-sc-mid: #f3f7fd;--fx-sc-low: #cad8ee;--fx-sc-shade: #a9bfe0;--fx-sc-grain: rgba(110, 140, 190, .22);--fx-sc-edge: rgba(120, 146, 190, .38);--fx-sc-cast: rgba(12, 28, 60, .3);position:absolute;z-index:var(--fx-sc-z);display:block;box-sizing:border-box;height:0;margin:0;padding:0;border:0;overflow:visible;line-height:0;pointer-events:none;user-select:none;-webkit-user-select:none}.init-fx-snowcap>svg{position:absolute;display:block;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:visible;background:none;pointer-events:none}.init-fx-snowcap__c1{stop-color:var(--fx-sc-light)}.init-fx-snowcap__c2{stop-color:var(--fx-sc-mid)}.init-fx-snowcap__c3{stop-color:var(--fx-sc-low)}.init-fx-snowcap__cast{fill:var(--fx-sc-cast);stroke:none}.init-fx-snowcap__under{fill:none;stroke:var(--fx-sc-shade);stroke-linecap:round;stroke-linejoin:round;opacity:.5}.init-fx-snowcap__grain{fill:var(--fx-sc-grain);stroke:none}.init-fx-snowcap__edge{fill:none;stroke:var(--fx-sc-edge);stroke-width:.8;stroke-linejoin:round}.init-fx-snowcap--flat .init-fx-snowcap__edge{stroke-width:.6}.init-fx-snowcap__sparkle{position:absolute;display:block;width:var(--fx-sc-sp, 7px);height:var(--fx-sc-sp, 7px);margin:calc(var(--fx-sc-sp, 7px) / -2) 0 0 calc(var(--fx-sc-sp, 7px) / -2);padding:0;background:url(../svg/snowcap/sparkle.svg) center / contain no-repeat;opacity:0;transform:scale(.4);animation:init-fx-snowcap-twinkle var(--fx-sc-dur, 2.8s) ease-in-out var(--fx-sc-delay, 0s) infinite}@keyframes init-fx-snowcap-twinkle{0%,to{opacity:0;transform:scale(.35) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.9;transform:scale(.8) rotate(60deg)}}
+/**
+ * Init FX Engine — Snow Cap.
+ *
+ * Each snow layer is a small inline SVG drawn by fx-snowcap.js for the element it sits
+ * on: it follows the element's rounded corners, droops a little over the front, and
+ * has a shaded underside, fine grain and a soft contact shadow.
+ *
+ * Tunable from a theme with CSS custom properties, for example:
+ *   .init-fx-snowcap { --fx-sc-z: 5; --fx-sc-light: #fff; --fx-sc-shade: #b7c9e6; }
+ *
+ *   --fx-sc-z        z-index of the snow layer.
+ *   --fx-sc-light    Colour at the top of the snow.
+ *   --fx-sc-mid      Colour in the middle of the snow.
+ *   --fx-sc-low      Colour at the bottom of the snow.
+ *   --fx-sc-shade    Colour of the shaded underside.
+ *   --fx-sc-grain    Colour of the fine grain.
+ *   --fx-sc-edge     Colour of the thin outline (keeps white snow visible on white pages).
+ *   --fx-sc-cast     Colour of the soft shadow under the snow.
+ */
+
+.init-fx-snowcap {
+	--fx-sc-z: 2;
+	--fx-sc-light: #fff;
+	--fx-sc-mid: #f3f7fd;
+	--fx-sc-low: #cad8ee;
+	--fx-sc-shade: #a9bfe0;
+	--fx-sc-grain: rgba(110, 140, 190, 0.22);
+	--fx-sc-edge: rgba(120, 146, 190, 0.38);
+	--fx-sc-cast: rgba(12, 28, 60, 0.3);
+
+	position: absolute;
+	z-index: var(--fx-sc-z);
+	display: block;
+	box-sizing: border-box;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	line-height: 0;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.init-fx-snowcap > svg {
+	position: absolute;
+	display: block;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	background: none;
+	pointer-events: none;
+}
+
+.init-fx-snowcap__c1 {
+	stop-color: var(--fx-sc-light);
+}
+
+.init-fx-snowcap__c2 {
+	stop-color: var(--fx-sc-mid);
+}
+
+.init-fx-snowcap__c3 {
+	stop-color: var(--fx-sc-low);
+}
+
+.init-fx-snowcap__cast {
+	fill: var(--fx-sc-cast);
+	stroke: none;
+}
+
+.init-fx-snowcap__under {
+	fill: none;
+	stroke: var(--fx-sc-shade);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0.5;
+}
+
+.init-fx-snowcap__grain {
+	fill: var(--fx-sc-grain);
+	stroke: none;
+}
+
+.init-fx-snowcap__edge {
+	fill: none;
+	stroke: var(--fx-sc-edge);
+	stroke-width: 0.8;
+	stroke-linejoin: round;
+}
+
+.init-fx-snowcap--flat .init-fx-snowcap__edge {
+	stroke-width: 0.6;
+}
+
+/* Optional twinkling sparkles. */
+.init-fx-snowcap__sparkle {
+	position: absolute;
+	display: block;
+	width: var(--fx-sc-sp, 7px);
+	height: var(--fx-sc-sp, 7px);
+	margin: calc(var(--fx-sc-sp, 7px) / -2) 0 0 calc(var(--fx-sc-sp, 7px) / -2);
+	padding: 0;
+	background: url("../svg/snowcap/sparkle.svg") center / contain no-repeat;
+	opacity: 0;
+	transform: scale(0.4);
+	animation: init-fx-snowcap-twinkle var(--fx-sc-dur, 2.8s) ease-in-out var(--fx-sc-delay, 0s) infinite;
+}
+
+@keyframes init-fx-snowcap-twinkle {
+
+	0%,
+	100% {
+		opacity: 0;
+		transform: scale(0.35) rotate(0deg);
+	}
+
+	45% {
+		opacity: 1;
+		transform: scale(1) rotate(45deg);
+	}
+
+	60% {
+		opacity: 0.9;
+		transform: scale(0.8) rotate(60deg);
+	}
+}

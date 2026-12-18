@@ -1,1 +1,273 @@
-(function(a,s){"use strict";if(a.initFxAmbient)return;var c=null;function v(){return c||(c=a.tsParticles&&typeof a.loadSlim=="function"?Promise.resolve(a.loadSlim(a.tsParticles)).then(function(){return a.tsParticles}):Promise.reject(new Error("tsParticles not available"))),c}function n(e,t){return e==null||e===""?t:e}function l(e,t){var r={enable:!0,color:{value:e}};return t!==void 0&&(r.opacity=t),{fill:r}}var f={links:function(e){var t=n(e.color,"#ffffff");return{defaults:{hover:"repulse",click:"push"},particles:{number:{value:n(e.amount,80),density:{enable:!0,width:1e3,height:800}},paint:l(t),shape:{type:"circle"},opacity:{value:.5},size:{value:{min:1,max:3}},links:{enable:e.lines!==!1,distance:150,color:t,opacity:.4,width:1},move:{enable:!0,speed:n(e.speed,3),direction:"none",outModes:"out"}}}},stars:function(e){return{defaults:{hover:"none",click:"none"},particles:{number:{value:n(e.amount,260),density:{enable:!0,width:1e3,height:800}},paint:l(n(e.color,"#fffbe6")),shape:{type:["circle","circle","star"]},opacity:{value:{min:.1,max:1},animation:{enable:!0,speed:.8,sync:!1}},size:{value:{min:.4,max:2.2}},move:{enable:!0,speed:n(e.speed,.15),direction:"none",random:!0,outModes:"out"}}}},snow:function(e){return{defaults:{hover:"none",click:"none"},particles:{number:{value:n(e.amount,200),density:{enable:!0,width:1e3,height:800}},paint:l(n(e.color,"#ffffff")),shape:{type:"circle"},opacity:{value:{min:.35,max:.95}},size:{value:{min:1,max:4}},move:{enable:!0,speed:n(e.speed,1.4),direction:"bottom",straight:!1,drift:{min:-.4,max:.4},outModes:"out"}}}},bubbles:function(e){var t=n(e.color,"#9fe7ff");return{defaults:{hover:"bubble",click:"none"},particles:{number:{value:n(e.amount,50),density:{enable:!0,width:1e3,height:800}},paint:{fill:{enable:!0,color:{value:t},opacity:.12},stroke:{width:1.2,color:{value:t},opacity:.6}},shape:{type:"circle"},opacity:{value:{min:.4,max:.9}},size:{value:{min:4,max:16}},move:{enable:!0,speed:n(e.speed,1),direction:"top",straight:!1,outModes:"out"}}}},fireflies:function(e){return{defaults:{hover:"grab",click:"none"},particles:{number:{value:n(e.amount,80),density:{enable:!0,width:1e3,height:800}},paint:l(n(e.color,"#ffe27a")),shape:{type:"circle"},opacity:{value:{min:.05,max:1},animation:{enable:!0,speed:1.4,sync:!1}},size:{value:{min:1,max:3.2}},move:{enable:!0,speed:n(e.speed,.7),direction:"none",random:!0,outModes:"bounce"}}}},emoji:function(e){var t=String(n(e.emoji,"✨,🎈,💖,⭐")).split(",").map(function(r){return r.trim()}).filter(Boolean);return{defaults:{hover:"repulse",click:"none"},particles:{number:{value:n(e.amount,34),density:{enable:!0,width:1e3,height:800}},shape:{type:"emoji",options:{emoji:{value:t.length?t:["✨"]}}},opacity:{value:{min:.6,max:1}},size:{value:{min:10,max:20}},rotate:{value:{min:0,max:360},direction:"random",animation:{enable:!0,speed:4}},move:{enable:!0,speed:n(e.speed,1),direction:"top",straight:!1,outModes:"out"}}}}};function h(e){var t=e||{},r=f[t.preset]?t.preset:"links",i=f[r](t),o=n(t.hover,i.defaults.hover),u=!!(a.matchMedia&&a.matchMedia("(prefers-reduced-motion: reduce)").matches);return{options:{fullScreen:{enable:!1},background:{color:"transparent"},detectRetina:!0,fpsLimit:60,pauseOnBlur:!0,pauseOnOutsideViewport:!0,motion:{disable:!1,reduce:{factor:4,value:!0}},particles:i.particles,interactivity:{detectsOn:"window",events:{onHover:{enable:o!=="none"&&!u,mode:o},onClick:{enable:!1},resize:{enable:!0}},modes:{grab:{distance:160,links:{opacity:.6}},bubble:{distance:160,size:18,duration:2,opacity:.9},repulse:{distance:120,duration:.4}}}},click:n(t.click,i.defaults.click)}}function y(e,t,r){var i=e.parentElement;!i||r==="none"||r!=="push"&&r!=="remove"||i.addEventListener("click",function(o){if(!(t.destroyed||o.target.closest&&o.target.closest("a, button, input, select, textarea, label"))){if(r==="remove"){t.particles.removeQuantity(2);return}var u=e.getBoundingClientRect(),b=t.retina?t.retina.pixelRatio:1;t.particles.push(4,{x:(o.clientX-u.left)*b,y:(o.clientY-u.top)*b})}})}function d(e,t){if(!e)return Promise.reject(new Error("No element"));if(e.__fxAmbient){try{e.__fxAmbient.destroy()}catch{}e.__fxAmbient=null}var r=h(t);return v().then(function(i){return i.load({element:e,options:r.options})}).then(function(i){return i&&(e.__fxAmbient=i,y(e,i,r.click)),i})}function m(e){try{return JSON.parse(e.getAttribute("data-fx-ambient")||"{}")}catch{return{}}}function p(e){var t=(e||s).querySelectorAll(".init-fx-ambient[data-fx-ambient]"),r=null;Array.prototype.forEach.call(t,function(i){if(!i.__fxAmbientQueued){if(i.__fxAmbientQueued=!0,!("IntersectionObserver"in a)){d(i,m(i)).catch(function(){});return}r||(r=new IntersectionObserver(function(o){o.forEach(function(u){u.isIntersecting&&(r.unobserve(u.target),d(u.target,m(u.target)).catch(function(){}))})},{rootMargin:"200px 0px"})),r.observe(i)}})}a.initFxAmbient={mount:d,init:p,presets:function(){return Object.keys(f)}},s.readyState==="loading"?s.addEventListener("DOMContentLoaded",function(){p()}):p()})(window,document);
+/**
+ * Init FX Engine — Ambient particle backgrounds (tsParticles).
+ *
+ * Dùng cho shortcode [initfxen-fx-ambient] và block "FX Ambient Section".
+ * Mỗi lớp nền là <div class="init-fx-ambient" data-fx-ambient='{"preset":"stars",...}'>.
+ *
+ * - Chỉ khởi tạo khi lớp nền sắp lọt vào màn hình (IntersectionObserver) → trang dài
+ *   có nhiều section cũng không tốn CPU cho phần chưa cuộn tới.
+ * - tsParticles tự tạm dừng khi ra khỏi màn hình / tab ẩn.
+ * - Tương tác hover/click được lắng nghe trên phần tử cha (section) → không chặn link/nút bên trong.
+ *
+ * API: window.initFxAmbient.mount( element, config ) → Promise<container> / presets()
+ */
+( function ( window, document ) {
+	'use strict';
+
+	if ( window.initFxAmbient ) {
+		return;
+	}
+
+	var engineReady = null;
+
+	function ready() {
+		if ( ! engineReady ) {
+			engineReady = ( window.tsParticles && typeof window.loadSlim === 'function' )
+				? Promise.resolve( window.loadSlim( window.tsParticles ) ).then( function () {
+					return window.tsParticles;
+				} )
+				: Promise.reject( new Error( 'tsParticles not available' ) );
+		}
+		return engineReady;
+	}
+
+	function pick( value, fallback ) {
+		return value === undefined || value === null || value === '' ? fallback : value;
+	}
+
+	function fill( color, opacity ) {
+		var f = { enable: true, color: { value: color } };
+		if ( opacity !== undefined ) {
+			f.opacity = opacity;
+		}
+		return { fill: f };
+	}
+
+	// ---------------------------------------------------------------------
+	// Presets — mỗi preset trả về options tsParticles hoàn chỉnh.
+	// ---------------------------------------------------------------------
+	var PRESETS = {
+		// Mạng lưới: giữ đúng giao diện shortcode cũ (particles.js) cho tương thích.
+		links: function ( c ) {
+			var color = pick( c.color, '#ffffff' );
+			return {
+				defaults: { hover: 'repulse', click: 'push' },
+				particles: {
+					number: { value: pick( c.amount, 80 ), density: { enable: true, width: 1000, height: 800 } },
+					paint: fill( color ),
+					shape: { type: 'circle' },
+					opacity: { value: 0.5 },
+					size: { value: { min: 1, max: 3 } },
+					links: { enable: c.lines !== false, distance: 150, color: color, opacity: 0.4, width: 1 },
+					move: { enable: true, speed: pick( c.speed, 3 ), direction: 'none', outModes: 'out' },
+				},
+			};
+		},
+		stars: function ( c ) {
+			return {
+				defaults: { hover: 'none', click: 'none' },
+				particles: {
+					number: { value: pick( c.amount, 260 ), density: { enable: true, width: 1000, height: 800 } },
+					paint: fill( pick( c.color, '#fffbe6' ) ),
+					shape: { type: [ 'circle', 'circle', 'star' ] },
+					opacity: { value: { min: 0.1, max: 1 }, animation: { enable: true, speed: 0.8, sync: false } },
+					size: { value: { min: 0.4, max: 2.2 } },
+					move: { enable: true, speed: pick( c.speed, 0.15 ), direction: 'none', random: true, outModes: 'out' },
+				},
+			};
+		},
+		snow: function ( c ) {
+			return {
+				defaults: { hover: 'none', click: 'none' },
+				particles: {
+					number: { value: pick( c.amount, 200 ), density: { enable: true, width: 1000, height: 800 } },
+					paint: fill( pick( c.color, '#ffffff' ) ),
+					shape: { type: 'circle' },
+					opacity: { value: { min: 0.35, max: 0.95 } },
+					size: { value: { min: 1, max: 4 } },
+					move: { enable: true, speed: pick( c.speed, 1.4 ), direction: 'bottom', straight: false, drift: { min: -0.4, max: 0.4 }, outModes: 'out' },
+				},
+			};
+		},
+		bubbles: function ( c ) {
+			var color = pick( c.color, '#9fe7ff' );
+			return {
+				defaults: { hover: 'bubble', click: 'none' },
+				particles: {
+					number: { value: pick( c.amount, 50 ), density: { enable: true, width: 1000, height: 800 } },
+					paint: {
+						fill: { enable: true, color: { value: color }, opacity: 0.12 },
+						stroke: { width: 1.2, color: { value: color }, opacity: 0.6 },
+					},
+					shape: { type: 'circle' },
+					opacity: { value: { min: 0.4, max: 0.9 } },
+					size: { value: { min: 4, max: 16 } },
+					move: { enable: true, speed: pick( c.speed, 1 ), direction: 'top', straight: false, outModes: 'out' },
+				},
+			};
+		},
+		fireflies: function ( c ) {
+			return {
+				defaults: { hover: 'grab', click: 'none' },
+				particles: {
+					number: { value: pick( c.amount, 80 ), density: { enable: true, width: 1000, height: 800 } },
+					paint: fill( pick( c.color, '#ffe27a' ) ),
+					shape: { type: 'circle' },
+					opacity: { value: { min: 0.05, max: 1 }, animation: { enable: true, speed: 1.4, sync: false } },
+					size: { value: { min: 1, max: 3.2 } },
+					move: { enable: true, speed: pick( c.speed, 0.7 ), direction: 'none', random: true, outModes: 'bounce' },
+				},
+			};
+		},
+		emoji: function ( c ) {
+			var list = String( pick( c.emoji, '✨,🎈,💖,⭐' ) ).split( ',' ).map( function ( s ) {
+				return s.trim();
+			} ).filter( Boolean );
+			return {
+				defaults: { hover: 'repulse', click: 'none' },
+				particles: {
+					number: { value: pick( c.amount, 34 ), density: { enable: true, width: 1000, height: 800 } },
+					shape: { type: 'emoji', options: { emoji: { value: list.length ? list : [ '✨' ] } } },
+					opacity: { value: { min: 0.6, max: 1 } },
+					size: { value: { min: 10, max: 20 } },
+					rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: true, speed: 4 } },
+					move: { enable: true, speed: pick( c.speed, 1 ), direction: 'top', straight: false, outModes: 'out' },
+				},
+			};
+		},
+	};
+
+	function buildOptions( config ) {
+		var c = config || {};
+		var preset = PRESETS[ c.preset ] ? c.preset : 'links';
+		var built = PRESETS[ preset ]( c );
+		var hover = pick( c.hover, built.defaults.hover );
+		var reduce = !! ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
+
+		return {
+			options: {
+				fullScreen: { enable: false },
+				background: { color: 'transparent' },
+				detectRetina: true,
+				fpsLimit: 60,
+				pauseOnBlur: true,
+				pauseOnOutsideViewport: true,
+				motion: { disable: false, reduce: { factor: 4, value: true } },
+				particles: built.particles,
+				interactivity: {
+					detectsOn: 'window',
+					events: {
+						onHover: { enable: hover !== 'none' && ! reduce, mode: hover },
+						onClick: { enable: false },
+						resize: { enable: true },
+					},
+					modes: {
+						grab: { distance: 160, links: { opacity: 0.6 } },
+						bubble: { distance: 160, size: 18, duration: 2, opacity: 0.9 },
+						repulse: { distance: 120, duration: 0.4 },
+					},
+				},
+			},
+			click: pick( c.click, built.defaults.click ),
+		};
+	}
+
+	// Click "thêm/bớt hạt" chỉ trong phạm vi phần tử cha (section), không phải cả trang.
+	function bindClicks( el, container, mode ) {
+		var host = el.parentElement;
+		if ( ! host || mode === 'none' || ( mode !== 'push' && mode !== 'remove' ) ) {
+			return;
+		}
+
+		host.addEventListener( 'click', function ( e ) {
+			if ( container.destroyed || ( e.target.closest && e.target.closest( 'a, button, input, select, textarea, label' ) ) ) {
+				return;
+			}
+			if ( mode === 'remove' ) {
+				container.particles.removeQuantity( 2 );
+				return;
+			}
+			var rect = el.getBoundingClientRect();
+			var ratio = container.retina ? container.retina.pixelRatio : 1;
+			container.particles.push( 4, { x: ( e.clientX - rect.left ) * ratio, y: ( e.clientY - rect.top ) * ratio } );
+		} );
+	}
+
+	function mount( el, config ) {
+		if ( ! el ) {
+			return Promise.reject( new Error( 'No element' ) );
+		}
+
+		if ( el.__fxAmbient ) {
+			try {
+				el.__fxAmbient.destroy();
+			} catch ( e ) {}
+			el.__fxAmbient = null;
+		}
+
+		var built = buildOptions( config );
+
+		return ready().then( function ( engine ) {
+			return engine.load( { element: el, options: built.options } );
+		} ).then( function ( container ) {
+			if ( container ) {
+				el.__fxAmbient = container;
+				bindClicks( el, container, built.click );
+			}
+			return container;
+		} );
+	}
+
+	function parse( el ) {
+		try {
+			return JSON.parse( el.getAttribute( 'data-fx-ambient' ) || '{}' );
+		} catch ( e ) {
+			return {};
+		}
+	}
+
+	function init( root ) {
+		var els = ( root || document ).querySelectorAll( '.init-fx-ambient[data-fx-ambient]' );
+		var observer = null;
+
+		Array.prototype.forEach.call( els, function ( el ) {
+			if ( el.__fxAmbientQueued ) {
+				return;
+			}
+			el.__fxAmbientQueued = true;
+
+			if ( ! ( 'IntersectionObserver' in window ) ) {
+				mount( el, parse( el ) ).catch( function () {} );
+				return;
+			}
+
+			if ( ! observer ) {
+				observer = new IntersectionObserver( function ( entries ) {
+					entries.forEach( function ( entry ) {
+						if ( entry.isIntersecting ) {
+							observer.unobserve( entry.target );
+							mount( entry.target, parse( entry.target ) ).catch( function () {} );
+						}
+					} );
+				}, { rootMargin: '200px 0px' } );
+			}
+			observer.observe( el );
+		} );
+	}
+
+	window.initFxAmbient = {
+		mount: mount,
+		init: init,
+		presets: function () {
+			return Object.keys( PRESETS );
+		},
+	};
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', function () {
+			init();
+		} );
+	} else {
+		init();
+	}
+}( window, document ) );
